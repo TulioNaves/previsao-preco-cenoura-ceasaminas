@@ -1,0 +1,7 @@
+periodo,recorte,tarefa,n,IA,melhor_baseline,ganho_pp,IC95_ganho
+desenvolvimento,BH_cenoura,QUEDA_lg,71,acur.bal 74.5% | AUC 0.76 | precisão 77% | taxa SIM 39%,"nivel 68.6% (maioria 50.0, nível 68.6, momento 46.3)",5.897009966777404,[-10.9; 25.5]
+desenvolvimento,BH_5_produtos,QUEDA_lg,355,acur.bal 77.1% | AUC 0.79 | precisão 67% | taxa SIM 32%,"nivel 56.0% (maioria 49.6, nível 56.0, momento 54.0)",21.09997805894829,[14.6; 28.9]
+desenvolvimento,todas_series,QUEDA_lg,6700,acur.bal 69.3% | AUC 0.76 | precisão 49% | taxa SIM 26%,"momento 55.6% (maioria 49.9, nível 55.0, momento 55.6)",13.638537496959117,[6.4; 17.0]
+TESTE_FINAL,BH_cenoura,QUEDA_lg,49,acur.bal 72.8% | AUC 0.81 | precisão 62% | taxa SIM 41%,"nivel 71.6% (maioria 50.0, nível 71.6, momento 46.0)",1.1206896551724128,[-25.0; 15.8]
+TESTE_FINAL,BH_5_produtos,QUEDA_lg,245,acur.bal 69.1% | AUC 0.76 | precisão 45% | taxa SIM 25%,"nivel 69.8% (maioria 50.0, nível 69.8, momento 48.2)",-0.7006874669487075,[-11.0; 3.1]
+TESTE_FINAL,todas_series,QUEDA_lg,4595,acur.bal 70.3% | AUC 0.76 | precisão 36% | taxa SIM 19%,"nivel 66.9% (maioria 50.0, nível 66.9, momento 54.4)",3.4068505705526064,[-0.9; 6.7]

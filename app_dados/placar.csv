@@ -1,0 +1,3 @@
+h_semanas,MAPE_preco_de_hoje_%,MAPE_melhor_IA_%,melhor_IA,semanas_testadas,preco_real_dentro_da_faixa_%,largura_mediana_faixa_%
+1,9.6,10.1,arima,127,78.0,29.2
+2,14.5,14.8,arima,126,77.8,47.1

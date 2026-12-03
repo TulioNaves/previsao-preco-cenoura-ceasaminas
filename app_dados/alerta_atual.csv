@@ -1,0 +1,6 @@
+semana_base,produto,preco_atual_R$kg,prob_queda_15pct_4sem,limiar_decisao,alerta_IA,regra_nivel,taxa_hist_quedas_produto_%
+2026-11-01,ALHO,17.0,0.031,0.207,risco normal ou baixo,preço no normal ou abaixo,6.3
+2026-11-01,BATATA,3.2,0.167,0.207,risco normal ou baixo,preço acima do normal,40.6
+2026-11-01,BETERRABA,2.89,0.139,0.207,risco normal ou baixo,preço acima do normal,25.1
+2026-11-01,CEBOLA,6.0,0.292,0.207,RISCO DE QUEDA ACIMA DO NORMAL,preço acima do normal,27.4
+2026-11-01,CENOURA,2.25,0.225,0.207,RISCO DE QUEDA ACIMA DO NORMAL,preço no normal ou abaixo,38.9
