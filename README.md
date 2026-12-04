@@ -81,9 +81,20 @@ Depois, mesmo sem internet:
 python -m streamlit run app.py
 ```
 
-Abra http://localhost:8501. O app funciona offline: os gráficos (Plotly) e as fontes vêm junto com o Streamlit, os ícones são emojis, e a coleta de estatísticas de uso fica desligada em `.streamlit/config.toml`.
+Abra http://localhost:8501. O app funciona offline: os gráficos (Plotly), as fontes do sistema e os ícones (Material Symbols) vêm junto com o Streamlit, e a coleta de estatísticas de uso fica desligada em `.streamlit/config.toml`.
 
 Para usar outra pasta de dados sem mexer no código, defina a variável de ambiente `PASTA_DADOS_CENOURA` com o caminho da pasta.
+
+## Rodar com Docker
+
+Com o Docker instalado e aberto, na pasta do projeto:
+
+```bash
+docker build -t precocerto .
+docker run -p 8501:8501 precocerto
+```
+
+Depois abra http://localhost:8501. O build precisa de internet, para baixar a imagem do Python e as dependências; depois disso o contêiner roda offline.
 
 ## Estrutura de pastas
 
@@ -91,7 +102,7 @@ Para usar outra pasta de dados sem mexer no código, defina a variável de ambie
 app.py                  ponto de entrada (navegação entre as páginas)
 config.py               nomes de arquivos, colunas, regras de exibição e textos fixos
 dados.py                toda a leitura dos arquivos
-exibicao.py             cores e formatação de R$, % e p.p.
+exibicao.py             cores, CSS do visual e formatação de R$, % e p.p.
 paginas/produtor.py     tela do produtor (3 cartões)
 paginas/avaliacao.py    "Como sabemos que funciona"
 paginas/sobre.py        "Sobre"
@@ -100,6 +111,8 @@ telas/                  capturas de tela
 pacote_para_ia/         cópia de config.py, dados.py e da tela, para a parte de IA
 .streamlit/config.toml  tema e configuração offline
 requirements.txt        dependências
+Dockerfile              imagem Docker do app
+.dockerignore           arquivos que ficam fora da imagem
 LEIAME.md               notas técnicas do app
 ```
 
