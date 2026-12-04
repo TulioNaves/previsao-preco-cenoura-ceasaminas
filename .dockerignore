@@ -14,4 +14,8 @@ __pycache__
 # Cópia para a parte de IA (o app não usa)
 pacote_para_ia
 
+# Notebook de reprodução e capturas (o app não usa)
+notebook
+telas
+
 # Atenção: .streamlit/config.toml e app_dados/ NÃO são ignorados (o app precisa deles)
