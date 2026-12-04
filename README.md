@@ -1,5 +1,9 @@
 # PreçoCerto: preço da cenoura na CeasaMinas
 
+**App publicado:** https://precocerto-cenoura.streamlit.app/
+
+**Pôster:** docs/poster_precocerto.pdf
+
 App em Streamlit que mostra a faixa de preço esperada da cenoura na CeasaMinas (Belo Horizonte) para as próximas 1 e 2 semanas e um alerta de risco de queda forte. Também mostra um placar que compara a IA com uma regra simples e publica o resultado mesmo quando a IA não vence.
 
 ## Problema e decisão que o app apoia
@@ -22,7 +26,7 @@ O app tem mais duas páginas: **Como sabemos que funciona**, com o placar comple
 
 ## Dados
 
-- **Fonte:** Conab, Programa Brasileiro de Modernização do Mercado Hortigranjeiro (Prohort): arquivos oficiais de preços diários das Ceasas (`ProhortDiario.txt`). Mais sobre o programa: ([Boletim Hortigranjeiro, out/2026](https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/hortigranjeiros-prohort/boletim-hortigranjeiro/2026/boletim-hortigranjeiro_outubro-2026)).
+- **Fonte:** Conab, Programa Brasileiro de Modernização do Mercado Hortigranjeiro (Prohort): arquivos oficiais de preços diários das Ceasas (`Prohort-Dirio.txt`). Mais sobre o programa: ([Boletim Hortigranjeiro, out/2026](https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/hortigranjeiros-prohort/boletim-hortigranjeiro/2026/boletim-hortigranjeiro_outubro-2026)).
 - **Série:** preço médio semanal da cenoura na CeasaMinas, em R$/kg, de 05/06/2022 a 01/11/2026 (231 semanas, `serie_semanal_cenoura_bh.csv`). Dados até outubro de 2026: a última cotação diária é de 28/10/2026, e a última semana leva o rótulo 01/11/2026 porque cada semana é fechada no domingo.
 - **Origem dos CSVs:** os arquivos da pasta `app_dados/` são gerados pelos scripts do projeto, na parte de IA (`colab/app_dados`). O app só lê esses arquivos. Ele não treina modelos nem calcula previsões.
 
@@ -59,6 +63,18 @@ Na previsão de 1 semana, a faixa acertou 78% das 127 semanas testadas. O preço
 
 O intervalo inclui zero, então o resultado é **empate**: a IA não superou a regra simples no teste final.
 
+## Reprodução dos resultados
+
+A pasta `notebook/` tem o notebook de reprodução, `PrecoCerto_reproducao_revisado_executado.ipynb`, e os 2 CSVs que ele usa: `serie_semanal_cenoura_bh.csv` e `painel_semanal.csv`. O notebook já vem executado, então dá para ler os resultados sem rodar nada.
+
+Para rodar de novo no Google Colab:
+
+1. Abra o notebook no Colab (*Arquivo > Fazer upload de notebook*).
+2. Na barra lateral, clique no ícone de pasta e depois em *Fazer upload*. Envie os 2 CSVs da pasta `notebook/`.
+3. Rode tudo (*Ambiente de execução > Executar tudo*).
+
+**Arquivos oficiais do Prohort:** os arquivos da Conab não estão no repositório, porque são grandes demais (mais de 100 MB). O arquivo diário, `Prohort-Dirio.txt`, tem cerca de 180 MB. Eles vêm do site da Conab, no Programa Brasileiro de Modernização do Mercado Hortigranjeiro (Prohort): https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/hortigranjeiros-prohort/arquivo-de-dados/arquivos-de-dados (acesso em 29 nov. 2026). Para refazer tudo a partir desses dados oficiais, o notebook explica o caminho: deixe `Prohort-Dirio.txt` no Google Drive, monte o Drive na célula indicada e troque `USAR_ARQUIVOS_OFICIAIS` para `True`.
+
 ## Limitações e uso responsável
 
 - **A IA não superou a regra simples.** No teste final, o alerta empatou com a regra, e o preço de hoje errou menos que o melhor modelo. O app mostra esse resultado sem esconder nada.
@@ -81,7 +97,7 @@ Depois, mesmo sem internet:
 python -m streamlit run app.py
 ```
 
-Abra http://localhost:8501. O app funciona offline: os gráficos (Plotly), as fontes do sistema e os ícones (Material Symbols) vêm junto com o Streamlit, e a coleta de estatísticas de uso fica desligada em `.streamlit/config.toml`.
+Abra http://localhost:8501. O app funciona offline e não faz nenhum pedido à internet: os gráficos (Plotly) vêm junto com o Streamlit, o texto usa as fontes do sistema, o ícone da aba é um arquivo local (`assets/icone.png`), e a coleta de estatísticas de uso fica desligada em `.streamlit/config.toml`.
 
 Para usar outra pasta de dados sem mexer no código, defina a variável de ambiente `PASTA_DADOS_CENOURA` com o caminho da pasta.
 
@@ -107,6 +123,9 @@ paginas/produtor.py     tela do produtor (3 cartões)
 paginas/avaliacao.py    "Como sabemos que funciona"
 paginas/sobre.py        "Sobre"
 app_dados/              CSVs gerados pelos scripts do projeto
+assets/icone.png        ícone da aba do navegador (arquivo local)
+notebook/               notebook de reprodução (executado) e os 2 CSVs que ele usa
+docs/                   pôster do projeto (poster_precocerto.pdf)
 telas/                  capturas de tela
 pacote_para_ia/         cópia de config.py, dados.py e da tela, para a parte de IA
 .streamlit/config.toml  tema e configuração offline

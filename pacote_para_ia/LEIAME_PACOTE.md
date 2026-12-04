@@ -8,11 +8,11 @@ Arquivos do site, já ligados aos CSVs reais de `colab/app_dados`:
 - `paginas/produtor.py`: tela do produtor, com os três cartões. Lê só o que `dados.py` entrega.
 
 Pontos que a IA pode confirmar:
-1. A data da cotação: o memo diz 28/10/2026, mas a série traz a semana de 01/11/2026. O site mostra a semana do arquivo.
+1. A data da cotação (resolvido): os dados vão até outubro de 2026: a última cotação diária é de 28/10/2026, e a última semana leva o rótulo 01/11/2026 porque cada semana é fechada no domingo. O site mostra a semana do arquivo, 01/11/2026.
 2. O intervalo do placar no recorte BH_5_produtos inclui zero, então o site mostra "Empate".
 3. Os textos do `resumo_ia.json`, se houver, aparecem como estão. Hoje o arquivo não existe, e o site funciona sem ele.
 
-Regras que continuam valendo: o app roda offline, não treina modelo nem calcula previsão, e funciona quando faltam dados opcionais.
+Regras que continuam valendo: o app roda offline, não treina modelo nem calcula previsão, e funciona quando faltam dados opcionais. Não use emojis nem ícones `:material/...:` (o Streamlit busca na internet o desenho dos ícones Material usados na aba); o ícone da aba é o arquivo local `assets/icone.png`, definido no `app.py`.
 
 Para testar com outra pasta:
 

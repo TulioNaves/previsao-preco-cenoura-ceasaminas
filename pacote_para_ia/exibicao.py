@@ -66,12 +66,6 @@ header[data-testid="stHeader"] {{ background: transparent; }}
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }}
 
-/* Ícones (Material Symbols, fonte que já vem com o Streamlit: funciona offline) */
-.stApp h1 [data-testid="stIconMaterial"], .stApp h2 [data-testid="stIconMaterial"],
-.stApp h3 [data-testid="stIconMaterial"], [data-testid="stExpander"] summary [data-testid="stIconMaterial"] {{
-    color: {COR_PRIMARIA};
-}}
-
 /* KPIs */
 [data-testid="stMetric"] {{ padding: 0.25rem 0; }}
 [data-testid="stMetricLabel"] p {{
@@ -161,8 +155,7 @@ def aplicar_estilo(pagina_atual=None):
     [class*="st-key-nav_celular"] a[href="{pagina_atual}"] {{
         background: {COR_DESTAQUE}; border-color: {COR_PRIMARIA};
     }}
-    [class*="st-key-nav_celular"] a[href="{pagina_atual}"] p,
-    [class*="st-key-nav_celular"] a[href="{pagina_atual}"] [data-testid="stIconMaterial"] {{
+    [class*="st-key-nav_celular"] a[href="{pagina_atual}"] p {{
         color: {COR_PRIMARIA}; font-weight: 600;
     }}
 }}
@@ -175,7 +168,6 @@ def aviso_exemplo():
         st.warning(
             "**Dados de exemplo.** Os números desta página são simulados só para "
             "mostrar o molde do site. Não use para decidir vendas.",
-            icon=":material/construction:",
         )
 
 

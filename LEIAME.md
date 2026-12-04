@@ -14,7 +14,7 @@ Site em Streamlit (Python), rodando sobre os dados reais de `colab/app_dados` (c
 - **Só exibe, nunca treina.** Lê os arquivos prontos e mostra o que estiver neles. A única conta é a data-alvo da faixa (semana-base + horizonte em semanas).
 - **Fácil de adaptar.** Nomes de arquivos, colunas, regras de exibição (nível da faixa, limiar de queda, período e recorte do placar) ficam em `config.py`. Toda a leitura fica em `dados.py`. As telas não abrem arquivo.
 - **Funciona sem dados opcionais.** Se faltar um arquivo ou uma coluna opcional, a parte correspondente some ou mostra "ainda não foi entregue". Testado com só a série de preços e a faixa.
-- **100% offline.** Gráficos (Plotly) e fontes vêm com o Streamlit. Os ícones são emojis (os ícones `:material/...:` do Streamlit eram baixados da internet). Estatísticas de uso desligadas em `.streamlit/config.toml`. O teste foi feito bloqueando qualquer endereço externo, e nenhuma página tentou acessar a internet.
+- **100% offline.** Gráficos (Plotly) vêm com o Streamlit e o texto usa as fontes do sistema. Não há emojis nem ícones `:material/...:`, porque o Streamlit busca na internet o desenho dos ícones Material usados na aba. O ícone da aba é um arquivo local (`assets/icone.png`). Estatísticas de uso desligadas em `.streamlit/config.toml`. O teste foi feito bloqueando qualquer endereço externo, e nenhuma página tentou acessar a internet.
 
 ## Como rodar
 
@@ -53,7 +53,7 @@ Os arquivos `MUDANCAS_APP.md` e `validacao_horizonte/` não fazem parte do site.
 
 ## Pontos para revisão antes da apresentação
 
-- **Data da cotação:** o memo de mudanças diz 28/10/2026, mas a série e o alerta trazem a semana de **01/11/2026**. O site mostra a semana do arquivo. Confirmar com a parte de IA.
+- **Data da cotação (resolvido):** os dados vão até outubro de 2026: a última cotação diária é de 28/10/2026, e a última semana leva o rótulo 01/11/2026 porque cada semana é fechada no domingo. O site mostra a semana do arquivo, 01/11/2026.
 - **Placar:** no recorte de 5 produtos, a IA fica 0,7 p.p. abaixo da regra simples, e o intervalo inclui zero. No recorte só de cenoura, a IA fica 1,1 p.p. à frente, com intervalo de −25 a +15,8. Os dois são empate estatístico.
 - **Faixa:** o erro médio do preço de hoje ficou um pouco abaixo do erro do melhor modelo (ARIMA) nos dois horizontes. A página "Como sabemos que funciona" mostra isso.
 
@@ -69,11 +69,12 @@ Os arquivos `MUDANCAS_APP.md` e `validacao_horizonte/` não fazem parte do site.
 app.py                  ponto de entrada (navegação)
 config.py               arquivos, colunas, regras de exibição, textos fixos  ← ajustar
 dados.py                toda a leitura dos arquivos                          ← ajustar se o formato mudar
-exibicao.py             cores e formatação de R$, % e p.p.
+exibicao.py             cores, CSS do visual e formatação de R$, % e p.p.
 paginas/produtor.py     tela do produtor (3 cartões)
 paginas/avaliacao.py    "Como sabemos que funciona"
 paginas/sobre.py        "Sobre"
 app_dados/              dados reais (cópia de colab/app_dados)
+assets/icone.png        ícone da aba do navegador (arquivo local)
 telas/                  capturas de tela
 pacote_para_ia/         config.py, dados.py e a tela, para enviar à parte de IA
 .streamlit/config.toml  tema claro, sem marca, sem estatísticas de uso
