@@ -23,13 +23,13 @@ av = dados.avaliacao()
 resumo = dados.resumo()
 
 if placar is None and faixa_p is None and av is None:
-    st.info("Os resultados do teste da IA ainda não foram entregues.")
+    st.info("Os resultados do teste da IA ainda não foram entregues.", icon=":material/hourglass_empty:")
     st.stop()
 
 # --- Placar do alerta de queda ---
 if placar is not None or detalhe is not None:
     with st.container(border=True, key="card_placar_alerta"):
-        st.subheader("Alerta de queda: IA x regra simples")
+        st.subheader(":material/balance: Alerta de queda: IA x regra simples")
         if placar is not None:
             st.caption(f"Teste final, recorte {cfg.RECORTE_PLACAR.replace('_', ' ')} · "
                        "acurácia balanceada · barra maior é melhor.")
@@ -42,7 +42,7 @@ if placar is not None or detalhe is not None:
             ex.layout_grafico(fig, 110, xaxis_title="%", yaxis=dict(autorange="reversed"))
             fig.update_layout(margin=dict(r=70))
             fig.update_xaxes(gridcolor=ex.COR_GRADE, range=[0, 100])
-            st.plotly_chart(fig, width="stretch")
+            ex.mostrar_grafico(fig)
 
         if detalhe is not None:
             st.markdown("Todos os recortes do teste final:")
@@ -61,7 +61,7 @@ if placar is not None or detalhe is not None:
 # --- Faixa de preço ---
 if faixa_p is not None:
     with st.container(border=True, key="card_faixa_placar"):
-        st.subheader("A faixa de preço acertou?")
+        st.subheader(":material/show_chart: A faixa de preço acertou?")
         tab = faixa_p.copy()
         tab_show = pd.DataFrame({
             "Horizonte": tab["horizonte"].map(lambda h: ex.semanas(h)),
@@ -82,7 +82,7 @@ if faixa_p is not None:
 if av is not None:
     with st.container(border=True, key="card_previsto_real"):
         metodos = dados.metodos_disponiveis(av)
-        st.subheader("Previsto x real, semana a semana (1 semana à frente)")
+        st.subheader(":material/timeline: Previsto x real, semana a semana (1 semana à frente)")
         fig2 = go.Figure()
         fig2.add_trace(go.Scatter(x=av["data"], y=av["real"], name="Preço real",
                                   line=dict(color=ex.COR_REAL, width=2)))
@@ -90,8 +90,8 @@ if av is not None:
             fig2.add_trace(go.Scatter(x=av["data"], y=av[k], name=rotulo,
                                       line=dict(color=ex.COR_SECUNDARIA, width=1.75)))
         ex.layout_grafico(fig2, 360, hovermode="x unified", yaxis_title="R$/kg",
-                          legend=dict(orientation="h", y=-0.15))
+                          legend=dict(orientation="h"))
         fig2.update_yaxes(gridcolor=ex.COR_GRADE, tickprefix="R$ ", tickformat=".2f")
         fig2.update_xaxes(showgrid=False, tickformat="%m/%Y")
-        st.plotly_chart(fig2, width="stretch")
+        ex.mostrar_grafico(fig2)
         st.caption(f"Dentro da faixa em {num((av['dentro_faixa'].mean()) * 100)}% das semanas do teste.")

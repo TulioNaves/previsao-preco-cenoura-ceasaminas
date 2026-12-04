@@ -26,9 +26,9 @@ with st.container(border=True, key="card_preco"):
 # Cartão 1: faixa de preço
 # ----------------------------------------------------------------------------
 with st.container(border=True, key="card_faixa"):
-    st.subheader("Faixa de preço esperada")
+    st.subheader(":material/show_chart: Faixa de preço esperada")
     if faixa is None:
-        st.info("A faixa de preço ainda não foi entregue pela IA.")
+        st.info("A faixa de preço ainda não foi entregue pela IA.", icon=":material/hourglass_empty:")
     else:
         base = faixa["base"].iloc[0]
         st.caption(f"Base de {ex.brl(base)}/kg (semana de {atual['data']:%d/%m/%Y}) · "
@@ -55,11 +55,11 @@ with st.container(border=True, key="card_faixa"):
             hovertemplate="%{x|%d/%m/%Y}<br>R$ %{y:.2f}/kg<extra></extra>"))
         fig.add_vline(x=atual["data"], line=dict(color=ex.COR_REGRA, width=1, dash="dot"))
         ex.layout_grafico(fig, 320, hovermode="x unified", yaxis_title="R$/kg",
-                          legend=dict(orientation="h", y=-0.15))
+                          legend=dict(orientation="h"))
         fig.update_yaxes(gridcolor=ex.COR_GRADE, rangemode="tozero")
         fig.update_xaxes(showgrid=False, tickformat="%m/%Y")
-        st.plotly_chart(fig, width="stretch")
-        with st.expander("Como a faixa é calculada"):
+        ex.mostrar_grafico(fig)
+        with st.expander("Como a faixa é calculada", icon=":material/calculate:"):
             st.markdown("A faixa é **estatística**, não uma previsão da IA: parte do preço de hoje e "
                         "aplica as variações semanais reais do histórico. A página "
                         "“Como sabemos que funciona” mostra quantas vezes ela acertou.")
@@ -70,9 +70,9 @@ with st.container(border=True, key="card_faixa"):
 # Cartão 2: alerta de queda
 # ----------------------------------------------------------------------------
 with st.container(border=True, key="card_alerta"):
-    st.subheader("Alerta de queda")
+    st.subheader(":material/trending_down: Alerta de queda")
     if alerta is None:
-        st.info("O alerta de queda ainda não foi entregue pela IA.")
+        st.info("O alerta de queda ainda não foi entregue pela IA.", icon=":material/hourglass_empty:")
     else:
         st.caption(f"Chance de queda de {ex.pct(alerta['queda'], 0)} ou mais nas próximas "
                    f"{ex.semanas(alerta['horizonte'])}.")
@@ -91,9 +91,9 @@ with st.container(border=True, key="card_alerta"):
         ex.layout_grafico(fig, 120, yaxis=dict(autorange="reversed"), xaxis_title="%")
         fig.update_layout(margin=dict(r=60))
         fig.update_xaxes(gridcolor=ex.COR_GRADE, rangemode="tozero")
-        st.plotly_chart(fig, width="stretch")
+        ex.mostrar_grafico(fig)
         # o limite (limiar_decisao) é a taxa de quedas no treino, juntando todas as Ceasas e produtos
-        with st.expander("Como o limite é definido"):
+        with st.expander("Como o limite é definido", icon=":material/rule:"):
             st.markdown(f"O alerta dispara acima de {ex.pct(alerta['chance_normal'])}: a frequência de "
                         f"quedas de {ex.pct(alerta['queda'], 0)} ou mais em "
                         f"{ex.semanas(alerta['horizonte'])} no histórico, média de todas as Ceasas e produtos.")
@@ -104,9 +104,9 @@ with st.container(border=True, key="card_alerta"):
 # Cartão 3: placar honesto
 # ----------------------------------------------------------------------------
 with st.container(border=True, key="card_placar"):
-    st.subheader("Placar: IA x regra simples")
+    st.subheader(":material/balance: Placar: IA x regra simples")
     if placar is None:
-        st.info("O placar ainda não foi entregue pela IA.")
+        st.info("O placar ainda não foi entregue pela IA.", icon=":material/hourglass_empty:")
     else:
         st.caption("Acurácia balanceada no teste final, com semanas que a IA não viu.")
         cols = st.columns(len(placar))

@@ -13,7 +13,7 @@ st.caption("O problema, a fonte dos dados e os limites do site.")
 ex.aviso_exemplo()
 
 with st.container(border=True, key="card_problema"):
-    st.subheader("O problema")
+    st.subheader(":material/agriculture: O problema")
     st.markdown(f"""
 Rio Paranaíba (MG) produz cenoura e vende para a CeasaMinas. Entre {hist['data'].min():%Y} e
 {hist['data'].max():%Y}, a média semanal no atacado variou de **{ex.brl(hist['preco'].min())}** a
@@ -24,7 +24,7 @@ contra uma regra simples, para apoiar a decisão de quando vender.
 """)
 
 with st.container(border=True, key="card_fonte"):
-    st.subheader("Fonte dos dados")
+    st.subheader(":material/database: Fonte dos dados")
     fonte = f"[{cfg.FONTE}]({cfg.LINK_FONTE})" if cfg.LINK_FONTE else cfg.FONTE
     st.markdown(f"""
 - **Origem:** {fonte}, preços oficiais praticados nas Ceasas.
@@ -33,18 +33,18 @@ with st.container(border=True, key="card_fonte"):
 """)
 
 with st.container(border=True, key="card_leitura"):
-    st.subheader("Como ler os resultados")
+    st.subheader(":material/menu_book: Como ler os resultados")
     st.markdown("""
 - **Faixa de preço:** intervalo de 80% calculado a partir do preço de hoje e das variações semanais reais do histórico. Não é promessa de preço.
 - **Alerta de queda:** chance de o preço cair bastante em poucas semanas, calculada pela IA (regressão logística) e comparada com o limite do alerta.
 - **Placar:** acertos da IA lado a lado com uma regra simples, mostrados como são.
 """)
-    with st.expander("O que o site faz e não faz"):
+    with st.expander("O que o site faz e não faz", icon=":material/help:"):
         st.markdown("O site não treina nem calcula previsões: só lê os arquivos prontos da parte de IA e "
                     "exibe. A página “Como sabemos que funciona” mostra quantas vezes a faixa acertou.")
 
 with st.container(border=True, key="card_limites"):
-    st.subheader("Limitações e uso responsável")
+    st.subheader(":material/warning: Limitações e uso responsável")
     st.markdown("""
 - **É preço de atacado, não o preço pago ao produtor.** Frete, comissões e classificação reduzem o valor recebido na roça.
 - **Choques inesperados** (chuva forte, geada, greve, frete, oferta de outras regiões) podem mover o preço de um jeito que o histórico não mostra.
@@ -57,5 +57,6 @@ with st.container(border=True, key="card_limites"):
 if cfg.DADOS_DE_EXEMPLO:
     st.info(
         "Esta versão é um molde com **dados simulados**. Os números serão trocados pelos "
-        "resultados reais do modelo quando ele estiver pronto."
+        "resultados reais do modelo quando ele estiver pronto.",
+        icon=":material/construction:",
     )

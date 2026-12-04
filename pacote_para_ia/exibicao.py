@@ -38,7 +38,7 @@ _CSS = f"""
 .stApp {{ color: {COR_TEXTO}; }}
 .stApp a {{ color: {COR_SECUNDARIA}; }}
 [data-testid="stMainBlockContainer"] {{
-    max-width: 1080px;
+    max-width: min(1080px, 100%);
     padding-top: 2.5rem;
     padding-bottom: 3rem;
 }}
@@ -66,6 +66,12 @@ header[data-testid="stHeader"] {{ background: transparent; }}
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }}
 
+/* Ícones (Material Symbols, fonte que já vem com o Streamlit: funciona offline) */
+.stApp h1 [data-testid="stIconMaterial"], .stApp h2 [data-testid="stIconMaterial"],
+.stApp h3 [data-testid="stIconMaterial"], [data-testid="stExpander"] summary [data-testid="stIconMaterial"] {{
+    color: {COR_PRIMARIA};
+}}
+
 /* KPIs */
 [data-testid="stMetric"] {{ padding: 0.25rem 0; }}
 [data-testid="stMetricLabel"] p {{
@@ -74,6 +80,14 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 [data-testid="stMetricValue"] {{
     font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em;
     font-variant-numeric: tabular-nums;
+}}
+/* Rótulos e valores longos quebram linha em vez de serem cortados com "..." */
+[data-testid="stMetricLabel"], [data-testid="stMetricLabel"] *,
+[data-testid="stMetricValue"], [data-testid="stMetricValue"] * {{
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere;
 }}
 
 /* Expanders e tabelas */
@@ -94,20 +108,74 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 [data-testid="stSidebar"] {{
     background: #FFFFFF; border-right: 1px solid {COR_BORDA};
 }}
+
+/* Menu do celular: botões no topo da página. No computador fica escondido
+   (a navegação é a barra lateral); em telas estreitas a barra lateral some atrás de um ícone. */
+[class*="st-key-nav_celular"] {{ display: none !important; }}
+
+/* ---------- Celular (até 640px) ---------- */
+@media (max-width: 640px) {{
+    /* o cabeçalho fixo (botão da barra lateral) ficava por cima do texto ao rolar;
+       no celular a navegação é o menu de botões, então ele sai */
+    header[data-testid="stHeader"] {{ display: none; }}
+    [data-testid="stMainBlockContainer"] {{
+        padding: 1rem 0.75rem 2rem 0.75rem;
+    }}
+    [class*="st-key-card_"] {{ padding: 0.875rem 1rem; border-radius: 10px; }}
+    [class*="st-key-veredito"] {{ padding: 0.625rem 0.75rem; }}
+    .stApp h1 {{ font-size: 1.375rem; line-height: 1.25; }}
+    .stApp h2, .stApp h3 {{ font-size: 1rem; }}
+    [data-testid="stMetricValue"] {{ font-size: 1.2rem; }}
+    [data-testid="stMetricLabel"] p {{ font-size: 0.75rem; }}
+
+    [class*="st-key-nav_celular"] {{
+        display: flex !important;
+        gap: 0.375rem;
+        margin-bottom: 0.25rem;
+    }}
+    [class*="st-key-nav_celular"] a {{
+        justify-content: center;
+        min-height: 2.75rem;                 /* alvo de toque confortável (44px) */
+        padding: 0.25rem 0.5rem;
+        background: #FFFFFF;
+        border: 1px solid {COR_BORDA};
+        border-radius: 999px;
+    }}
+    [class*="st-key-nav_celular"] a p {{ font-size: 0.8rem; white-space: nowrap; }}
+}}
 </style>
 """
 
 
-def aplicar_estilo():
-    """Injeta o CSS do visual. Chamado uma vez por execução, no app.py."""
-    st.markdown(_CSS, unsafe_allow_html=True)
+def aplicar_estilo(pagina_atual=None):
+    """Injeta o CSS do visual. Chamado uma vez por execução, no app.py.
+
+    pagina_atual é o url_path da página aberta ("" na inicial): destaca o botão
+    dela no menu do celular. O Streamlit não marca o link ativo com um atributo
+    estável, então o botão é achado pelo href.
+    """
+    css = _CSS
+    if pagina_atual is not None:
+        css += f"""<style>
+@media (max-width: 640px) {{
+    [class*="st-key-nav_celular"] a[href="{pagina_atual}"] {{
+        background: {COR_DESTAQUE}; border-color: {COR_PRIMARIA};
+    }}
+    [class*="st-key-nav_celular"] a[href="{pagina_atual}"] p,
+    [class*="st-key-nav_celular"] a[href="{pagina_atual}"] [data-testid="stIconMaterial"] {{
+        color: {COR_PRIMARIA}; font-weight: 600;
+    }}
+}}
+</style>"""
+    st.markdown(css, unsafe_allow_html=True)
 
 
 def aviso_exemplo():
     if cfg.DADOS_DE_EXEMPLO:
         st.warning(
             "**Dados de exemplo.** Os números desta página são simulados só para "
-            "mostrar o molde do site. Não use para decidir vendas."
+            "mostrar o molde do site. Não use para decidir vendas.",
+            icon=":material/construction:",
         )
 
 
@@ -139,9 +207,36 @@ def semanas(n):
     return f"{n} semana" if n == 1 else f"{n} semanas"
 
 
+# Sem a barra de ferramentas do Plotly: ela cobre o gráfico e atrapalha o toque.
+CONFIG_GRAFICO = {"displayModeBar": False, "scrollZoom": False, "responsive": True}
+
+
+def celular():
+    """True quando o navegador se identifica como celular (User-Agent). Só muda altura e margens."""
+    try:
+        ua = st.context.headers.get("User-Agent", "") or ""
+    except Exception:
+        return False
+    return any(t in ua for t in ("Mobi", "Android", "iPhone"))
+
+
 def layout_grafico(fig, altura, **extra):
-    fig.update_layout(height=altura, margin=dict(l=10, r=10, t=10, b=10),
+    """Visual comum dos gráficos. No celular, gráficos altos ficam ~25% mais baixos."""
+    mobile = celular()
+    if mobile and altura > 200:
+        altura = round(altura * 0.75)
+    if "legend" in extra:  # legenda sempre embaixo, na horizontal
+        extra["legend"] = {**dict(orientation="h", x=0, y=-0.22 if mobile else -0.15), **extra["legend"],
+                           "orientation": "h"}
+    fig.update_layout(height=altura, margin=dict(l=4 if mobile else 10, r=4 if mobile else 10, t=8, b=8),
                       plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
-                      font=dict(family=FONTE, color=COR_TEXTO, size=12),
-                      separators=",.", **extra)
+                      font=dict(family=FONTE, color=COR_TEXTO, size=11 if mobile else 12),
+                      dragmode=False, separators=",.", **extra)
+    # eixos travados: arrastar o dedo rola a página em vez de dar zoom no gráfico
+    fig.update_xaxes(fixedrange=True)
+    fig.update_yaxes(fixedrange=True)
     return fig
+
+
+def mostrar_grafico(fig):
+    st.plotly_chart(fig, width="stretch", config=CONFIG_GRAFICO)
