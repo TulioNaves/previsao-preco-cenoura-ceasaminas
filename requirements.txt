@@ -1,4 +1,4 @@
-streamlit>=1.40
+streamlit>=1.51  # width="stretch" no st.plotly_chart (1.51+) e tema com borderColor/baseRadius
 pandas>=2.0
 plotly>=5.0
 numpy>=1.24

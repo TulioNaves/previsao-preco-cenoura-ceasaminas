@@ -4,7 +4,7 @@ Arquivos do site, já ligados aos CSVs reais de `colab/app_dados`:
 
 - `config.py`: nomes de arquivos e colunas, nível da faixa (80%), horizontes (1 e 2 semanas), limiar e janela do alerta (15% em 4 semanas), produto (CENOURA), período e recorte do placar (TESTE_FINAL, BH_5_produtos). Quase tudo que muda fica aqui.
 - `dados.py`: toda a leitura dos arquivos. Os parsers de texto (`acur.bal 69.1%`, `[-11.0; 3.1]`) estão aqui.
-- `exibicao.py`: formatação de R$, % e p.p.
+- `exibicao.py`: cores, CSS do visual (só fontes do sistema, sem recursos externos) e formatação de R$, % e p.p. O `app.py` do site chama `aplicar_estilo()`; sem ele a tela funciona, só sem o CSS.
 - `paginas/produtor.py`: tela do produtor, com os três cartões. Lê só o que `dados.py` entrega.
 
 Pontos que a IA pode confirmar:

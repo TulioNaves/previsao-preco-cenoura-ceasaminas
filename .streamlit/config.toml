@@ -1,7 +1,15 @@
 [theme]
 base = "light"
-primaryColor = "#1f6feb"
-font = "sans serif"
+# Verde-escuro do pôster (o mesmo valor está em COR_PRIMARIA, no exibicao.py)
+primaryColor = "#1E5631"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#EEF5F0"
+textColor = "#0F172A"
+borderColor = "#E2E8F0"
+dataframeBorderColor = "#E2E8F0"
+baseRadius = "0.75rem"
+# fonte do sistema: nada é baixado da internet (o CSS em exibicao.py reforça system-ui)
+font = "sans-serif"
 
 [client]
 toolbarMode = "minimal"
